@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPT Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">G</span><span>GPT Studio</span></div>
+      <button id="new-chat" class="new-chat">＋ New chat</button>
+      <div class="sidebar-section">
+        <div class="section-label">Model</div>
+        <div id="model-name" class="model-card">Loading…</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="section-label">Runtime</div>
+        <div id="runtime" class="runtime-card">Loading…</div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="mini-note">Local inference · Your prompt stays on this machine.</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Decoder-only Transformer</div>
+          <h1>GPT Studio</h1>
+        </div>
+        <div class="status-pill"><span class="dot"></span><span id="status-text">Ready</span></div>
+      </header>
+
+      <section id="chat" class="chat"></section>
+
+      <section class="composer-wrap">
+        <div class="controls">
+          <label>Temperature <input id="temperature" type="number" min="0.01" max="3" step="0.05" value="0.8"></label>
+          <label>Top-p <input id="top-p" type="number" min="0.01" max="1" step="0.01" value="0.95"></label>
+          <label>Top-k <input id="top-k" type="number" min="0" max="256" step="1" value="50"></label>
+          <label>Max tokens <input id="max-tokens" type="number" min="1" max="1024" step="1" value="200"></label>
+        </div>
+        <div class="composer">
+          <textarea id="prompt" rows="3" placeholder="Message your local GPT model…"></textarea>
+          <button id="send" class="send">Send <span>↗</span></button>
+        </div>
+        <div class="hint">Enter to send · Shift+Enter for a new line</div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
